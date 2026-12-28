@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meca.C | Maintenance & Réparation d'Engins Industriels</title>
+  <style>
+    :root {
+      --primary: #1f2a38;
+      --accent: #f4b400;
+      --accent-dark: #d49b00;
+      --bg-light: #f4f6f8;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      transition: 0.3s;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(31,42,56,0.96), rgba(31,42,56,0.88));
+      color: var(--white);
+      padding: 4.5rem 5%;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+      color: #e2e8f0;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.85rem 1.8rem;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: 0.3s;
+      display: inline-block;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--white);
+      color: var(--white);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.95rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title .underline {
+      width: 60px;
+      height: 4px;
+      background-color: var(--accent);
+      margin: 0 auto;
+    }
+
+    /* Services */
+    .services {
+      background-color: var(--bg-light);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--white);
+      padding: 1.8rem;
+      border-radius: 8px;
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Catalog / Gallery */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: var(--white);
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-img {
+      background-color: #f8fafc;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .product-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: rgba(244, 180, 0, 0.18);
+      color: #9a6b00;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+
+    .product-body h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+      flex-grow: 1;
+    }
+
+    .btn-wa {
+      background-color: #16a34a;
+      color: var(--white);
+      text-align: center;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.25s;
+    }
+
+    .btn-wa:hover {
+      background-color: #15803d;
+    }
+
+    /* Brands */
+    .brands-section {
+      background-color: var(--bg-light);
+    }
+
+    .brands-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .brand-tag {
+      background-color: var(--white);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .contact .section-title h2 {
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-box {
+      background-color: rgba(255,255,255,0.08);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .contact-box h3 {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-box p,
+    .contact-box a {
+      color: #f1f5f9;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111827;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Meca<span>.C</span></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#marques">Marques</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Expertise &amp; Maintenance <span>Industrielle</span></h1>
+    <p>
+      Société spécialisée dans le service et la maintenance des chariots élévateurs, gerbeurs, transpalettes, engins poids lourd et off high-way à Korba, Nabeul.
+    </p>
+    <div class="cta-buttons">
+      <a href="tel:+21692932639" class="btn btn-primary">Appeler : +216 92 932 639</a>
+      <a href="https://wa.me/21692932639" target="_blank" class="btn btn-outline">WhatsApp Direct</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <div class="section-title">
+      <h2>Nos Services</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Chariots Élévateurs &amp; Manutention</h3>
+        <p>Service complet et maintenance des chariots élévateurs, gerbeurs et transpalettes de toutes marques.</p>
+      </div>
+      <div class="card">
+        <h3>Engins Poids Lourd &amp; Off High-Way</h3>
+        <p>Interventions qualifiées : diagnostic électronique, réparation mécanique, révision générale et programmation.</p>
+      </div>
+      <div class="card">
+        <h3>Moteurs Thermiques</h3>
+        <p>Formation et expertise sur les moteurs thermiques toutes marques : Detroit Diesel (DD), Cummins, Perkins, MTU...</p>
+      </div>
+      <div class="card">
+        <h3>Boîte de Vitesse Automatique</h3>
+        <p>Techniciens certifiés pour le diagnostic, la réparation et la maintenance des boîtes de vitesse automatiques Allison.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalogue / Galerie -->
+  <section id="catalogue">
+    <div class="section-title">
+      <h2>Catalogue &amp; Spécialités</h2>
+      <div class="underline"></div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="manutention">Manutention</button>
+      <button class="filter-btn" data-filter="lourds">Engins Lourds</button>
+      <button class="filter-btn" data-filter="moteurs">Moteurs &amp; Boîtes</button>
+    </div>
+
+    <div class="grid" id="product-grid">
+      <!-- Item 1 -->
+      <div class="product-card" data-category="manutention">
+        <div class="product-img">
+          <svg width="90" height="90" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="28" width="28" height="16" rx="3" fill="#1f2a38"/>
+            <rect x="20" y="16" width="14" height="14" rx="2" fill="#f4b400"/>
+            <rect x="42" y="14" width="4" height="32" fill="#1f2a38"/>
+            <rect x="46" y="42" width="14" height="4" fill="#f4b400"/>
+            <circle cx="18" cy="46" r="6" fill="#475569"/>
+            <circle cx="34" cy="46" r="5" fill="#475569"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="badge">Manutention</span>
+          <h3>Chariots Élévateurs</h3>
+          <p>Maintenance préventive et corrective, hydraulique et électrique (Toyota, Linde, STILL, Clark, TCM).</p>
+          <a class="btn-wa" target="_blank" href="https://wa.me/21692932639?text=Bonjour%20Meca.C%2C%20je%20souhaite%20un%20devis%20pour%20un%20chariot%20%C3%A9l%C3%A9vateur.">Demander un devis (WhatsApp)</a>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="product-card" data-category="manutention">
+        <div class="product-img">
+          <svg width="90" height="90" viewBox="0 0 64 64" fill="none">
+            <rect x="16" y="10" width="5" height="38" fill="#1f2a38"/>
+            <rect x="21" y="42" width="28" height="4" fill="#f4b400"/>
+            <rect x="10" y="26" width="12" height="16" rx="2" fill="#f4b400"/>
+            <circle cx="16" cy="50" r="4" fill="#475569"/>
+            <circle cx="44" cy="50" r="3" fill="#475569"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="badge">Manutention</span>
+          <h3>Gerbeurs &amp; Transpalettes</h3>
+          <p>Réparation et révision des gerbeurs et transpalettes manuels ou électriques (BT, Jungheinrich, STILL).</p>
+          <a class="btn-wa" target="_blank" href="https://wa.me/21692932639?text=Bonjour%20Meca.C%2C%20je%20souhaite%20un%20devis%20pour%20gerbeur%20ou%20transpalette.">Demander un devis (WhatsApp)</a>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="product-card" data-category="lourds">
+        <div class="product-img">
+          <svg width="90" height="90" viewBox="0 0 64 64" fill="none">
+            <polygon points="8,42 18,22 36,22 44,34 56,34 56,44 8,44" fill="#f4b400"/>
+            <rect x="22" y="26" width="10" height="8" fill="#1f2a38"/>
+            <circle cx="18" cy="46" r="7" fill="#1f2a38"/>
+            <circle cx="46" cy="46" r="7" fill="#1f2a38"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="badge">Engins Lourds</span>
+          <h3>Engins Off High-Way &amp; Poids Lourd</h3>
+          <p>Diagnostic électronique, réparation, révision et programmation pour engins de chantier et carrières (CAT...).</p>
+          <a class="btn-wa" target="_blank" href="https://wa.me/21692932639?text=Bonjour%20Meca.C%2C%20je%20souhaite%20une%20intervention%20sur%20un%20engin%20lourd.">Demander un devis (WhatsApp)</a>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="product-card" data-category="moteurs">
+        <div class="product-img">
+          <svg width="90" height="90" viewBox="0 0 64 64" fill="none">
+            <rect x="14" y="22" width="36" height="24" rx="4" fill="#1f2a38"/>
+            <rect x="22" y="16" width="20" height="6" rx="2" fill="#f4b400"/>
+            <circle cx="32" cy="34" r="7" fill="#f4b400"/>
+            <rect x="8" y="30" width="6" height="8" fill="#475569"/>
+            <rect x="50" y="30" width="6" height="8" fill="#475569"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="badge">Moteurs &amp; Boîtes</span>
+          <h3>Moteurs Thermiques Toutes Marques</h3>
+          <p>Révision et mise au point des moteurs industriels : Detroit Diesel (DD), Cummins, Perkins, MTU.</p>
+          <a class="btn-wa" target="_blank" href="https://wa.me/21692932639?text=Bonjour%20Meca.C%2C%20je%20souhaite%20un%20devis%20pour%20un%20moteur%20thermique.">Demander un devis (WhatsApp)</a>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="product-card" data-category="moteurs">
+        <div class="product-img">
+          <svg width="90" height="90" viewBox="0 0 64 64" fill="none">
+            <circle cx="26" cy="32" r="14" stroke="#1f2a38" stroke-width="6" fill="none"/>
+            <circle cx="26" cy="32" r="5" fill="#f4b400"/>
+            <circle cx="46" cy="24" r="8" stroke="#f4b400" stroke-width="4" fill="none"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="badge">Moteurs &amp; Boîtes</span>
+          <h3>Boîte Automatique Allison</h3>
+          <p>Techniciens certifiés pour le diagnostic, la réparation et l'entretien des transmissions automatiques Allison.</p>
+          <a class="btn-wa" target="_blank" href="https://wa.me/21692932639?text=Bonjour%20Meca.C%2C%20je%20souhaite%20un%20devis%20pour%20une%20bo%C3%AEte%20Allison.">Demander un devis (WhatsApp)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section id="marques" class="brands-section">
+    <div class="section-title">
+      <h2>Marques &amp; Partenaires</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="brands-list">
+      <div class="brand-tag">Detroit Diesel</div>
+      <div class="brand-tag">MTU</div>
+      <div class="brand-tag">Cummins</div>
+      <div class="brand-tag">CAT</div>
+      <div class="brand-tag">Allison Transmission</div>
+      <div class="brand-tag">Perkins</div>
+      <div class="brand-tag">TCM</div>
+      <div class="brand-tag">Toyota Industrial</div>
+      <div class="brand-tag">BT</div>
+      <div class="brand-tag">Jungheinrich</div>
+      <div class="brand-tag">Linde</div>
+      <div class="brand-tag">STILL</div>
+      <div class="brand-tag">Clark</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="section-title">
+      <h2>Contact &amp; Adresse</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h3>Adresse</h3>
+        <p>Avenue Hédi Chaker<br>KORBA - NABEUL, Tunisie</p>
+      </div>
+      <div class="contact-box">
+        <h3>Téléphone</h3>
+        <p><a href="tel:+21692932639">00216-92932639</a></p>
+      </div>
+      <div class="contact-box">
+        <h3>Email</h3>
+        <p><a href="mailto:mecaniq.c@gmail.com">mecaniq.c@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Meca.C — Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.product-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
