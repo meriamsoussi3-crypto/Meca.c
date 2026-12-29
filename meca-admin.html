@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meca.C | لوحة إدارة وإضافة قطع الغيار</title>
+  <style>
+    :root {
+      --primary: #1f2a38;
+      --primary-dark: #141c26;
+      --accent: #f4b400;
+      --accent-dark: #d49b00;
+      --bg: #f4f6f8;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.9rem 4%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: var(--accent); }
+
+    .header-title h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .header-title small {
+      color: #cbd5e1;
+      font-size: 0.78rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 0.55rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: 0.2s;
+    }
+
+    .btn-accent { background: var(--accent); color: var(--primary); }
+    .btn-accent:hover { background: var(--accent-dark); }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.18); }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-danger-soft:hover { background: #fecaca; }
+
+    .btn-edit-soft {
+      background: #e2e8f0;
+      color: var(--primary);
+    }
+    .btn-edit-soft:hover { background: #cbd5e1; }
+
+    /* Lock Screen */
+    #lockScreen {
+      min-height: calc(100vh - 75px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      border-top: 5px solid var(--accent);
+    }
+
+    .lock-logo {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .lock-logo span { color: var(--accent); }
+
+    .lock-card h2 {
+      text-align: center;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .lock-card p {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-wrap input {
+      width: 100%;
+      padding: 0.75rem 2.75rem 0.75rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .pass-wrap input:focus { border-color: var(--primary); }
+
+    .toggle-pass {
+      position: absolute;
+      inset-inline-end: 0.65rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 0.55rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      margin-top: 0.65rem;
+      display: none;
+    }
+
+    /* Main App */
+    #appContent {
+      display: none;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 4% 3rem;
+    }
+
+    .panel {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--bg);
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--white);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .condition-box {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: #f8fafc;
+    }
+
+    .condition-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+    }
+
+    .preview-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      display: none;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn-submit {
+      flex: 1;
+      min-width: 210px;
+      padding: 0.85rem 1.2rem;
+      font-size: 1rem;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    /* Parts List */
+    .parts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .part-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .part-left {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .part-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .part-meta h3 {
+      font-size: 1.03rem;
+      color: var(--primary);
+    }
+
+    .part-ref {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .badge-cat { background: #e2e8f0; color: var(--primary); }
+    .badge-new { background: var(--success-bg); color: var(--success); }
+    .badge-recond { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-price { background: #fef9c3; color: #854d0e; }
+
+    .part-desc {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 0.35rem;
+    }
+
+    .part-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--primary-dark);
+      color: var(--white);
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      border: 1px solid var(--accent);
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-area">
+      <div class="logo">Meca<span>.C</span></div>
+      <div class="header-title">
+        <h1 id="hdrTitle">لوحة إدارة وإضافة قطع الغيار</h1>
+        <small id="hdrSub">مخصص للإدارة فقط • قربا - نابل</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-outline-light" id="langToggle">Français 🇫🇷</button>
+      <button type="button" class="btn btn-outline-light" id="exportBtn" style="display:none;">JSON</button>
+      <button type="button" class="btn btn-danger-soft" id="logoutBtn" style="display:none;">خروج</button>
+    </div>
+  </header>
+
+  <!-- Lock Screen -->
+  <section id="lockScreen">
+    <form class="lock-card" id="loginForm">
+      <div class="lock-logo">Meca<span>.C</span></div>
+      <h2 id="lockTitle">دخول الإدارة</h2>
+      <p id="lockDesc">أدخل كلمة المرور للوصول إلى لوحة إضافة وتعديل قطع الغيار.</p>
+
+      <div class="form-group">
+        <label for="passInput" id="passLabel">كلمة المرور</label>
+        <div class="pass-wrap">
+          <input type="password" id="passInput" autocomplete="current-password" required />
+          <button type="button" class="toggle-pass" id="togglePass" aria-label="Toggle password">👁️</button>
+        </div>
+      </div>
+
+      <div class="error-msg" id="loginError">كلمة المرور غير صحيحة.</div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-accent btn-submit" id="loginBtn">دخول</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Main Admin App -->
+  <main id="appContent">
+    <section class="panel">
+      <div class="panel-title">
+        <span id="formTitle">إضافة قطعة غيار جديدة</span>
+        <span id="countBadge" style="font-size:0.85rem; color:var(--muted);"></span>
+      </div>
+
+      <form id="partForm">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="partName" id="lblName">اسم القطعة *</label>
+            <input type="text" id="partName" required placeholder="مضخة هيدروليكية Allison" />
+          </div>
+
+          <div class="form-group">
+            <label for="partRef" id="lblRef">المرجع (Référence) *</label>
+            <input type="text" id="partRef" required placeholder="REF-ALLISON-4500" />
+          </div>
+
+          <div class="form-group">
+            <label for="partCat" id="lblCat">الفئة</label>
+            <select id="partCat">
+              <option value="pieces">قطع غيار (Pièces de rechange)</option>
+              <option value="manutention">مناولة (Manutention)</option>
+              <option value="moteurs">محركات وعلب سرعة</option>
+              <option value="lourds">آليات ثقيلة</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="lblCondition">حالة القطعة</label>
+            <div class="condition-box">
+              <label class="condition-option">
+                <input type="radio" name="condition" value="neuve" checked />
+                <span id="condNew">جديدة (Neuve)</span>
+              </label>
+              <label class="condition-option">
+                <input type="radio" name="condition" value="reconditionnee" />
+                <span id="condRecond">مجددة (Reconditionnée)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="partPrice" id="lblPrice">السعر (TND)</label>
+            <input type="text" id="partPrice" placeholder="حسب الطلب / Sur devis" />
+          </div>
+
+          <div class="form-group">
+            <label for="partImageFile" id="lblImage">صورة القطعة</label>
+            <input type="file" id="partImageFile" accept="image/*" />
+            <div class="preview-row">
+              <img id="imgPreview" class="preview-img" alt="Preview" />
+              <input type="url" id="partImageUrl" placeholder="أو رابط صورة مباشر (اختياري)" style="flex:1; min-width:180px;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="partDesc" id="lblDesc">الوصف</label>
+          <textarea id="partDesc" rows="3" placeholder="تفاصيل التوافق، الموديل، أو الضمان..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-accent btn-submit" id="saveBtn">إضافة القطعة +</button>
+          <button type="button" class="btn btn-edit-soft" id="cancelEditBtn" style="display:none;">إلغاء التعديل</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span id="listTitle">معرض وإدارة قطع الغيار الحالية</span>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" class="search-input" id="searchInput" placeholder="بحث بالاسم أو المرجع..." />
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="pill active" data-filter="all">الكل</button>
+          <button type="button" class="pill" data-filter="pieces">قطع غيار</button>
+          <button type="button" class="pill" data-filter="manutention">مناولة</button>
+          <button type="button" class="pill" data-filter="moteurs">محركات وعلب سرعة</button>
+          <button type="button" class="pill" data-filter="lourds">آليات ثقيلة</button>
+        </div>
+      </div>
+
+      <div class="parts-list" id="partsList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ADMIN_PASSWORD = 'meca2026';
+    const STORAGE_KEY = 'meca_c_parts_v1';
+    const LANG_KEY = 'meca_c_lang_v1';
+    const SESSION_KEY = 'meca_c_auth_v1';
+
+    const DEFAULT_PARTS = [
+      {
+        id: 'seed-1',
+        name: 'مضخة هيدروليكية Allison',
+        ref: 'REF-ALLISON-4500',
+        category: 'pieces',
+        condition: 'neuve',
+        price: 'Sur devis',
+        desc: 'مضخة أصلية متوافقة مع أنظمة المناولة وعلب السرعة الصناعية.',
+        image: ''
+      },
+      {
+        id: 'seed-2',
+        name: 'علبة سرعة Allison Transmission',
+        ref: 'REF-GB-ALL-202',
+        category: 'moteurs',
+        condition: 'reconditionnee',
+        price: 'Sur devis',
+        desc: 'مجددة ومفحوصة بالكامل مع ضمان ورشة Meca.C بقربا.',
+        image: ''
+      }
+    ];
+
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        langToggle: 'Français 🇫🇷',
+        hdrTitle: 'لوحة إدارة وإضافة قطع الغيار',
+        hdrSub: 'مخصص للإدارة فقط • قربا - نابل',
+        exportBtn: 'تصدير JSON',
+        logoutBtn: 'خروج',
+        lockTitle: 'دخول الإدارة',
+        lockDesc: 'أدخل كلمة المرور للوصول إلى لوحة إضافة وتعديل قطع الغيار.',
+        passLabel: 'كلمة المرور',
+        loginBtn: 'دخول',
+        loginError: 'كلمة المرور غير صحيحة.',
+        formTitleAdd: 'إضافة قطعة غيار جديدة',
+        formTitleEdit: 'تعديل بيانات القطعة',
+        lblName: 'اسم القطعة *',
+        lblRef: 'المرجع (Référence) *',
+        lblCat: 'الفئة',
+        lblCondition: 'حالة القطعة',
+        condNew: 'جديدة (Neuve)',
+        condRecond: 'مجددة (Reconditionnée)',
+        lblPrice: 'السعر (TND)',
+        lblImage: 'صورة القطعة',
+        lblDesc: 'الوصف',
+        saveBtnAdd: 'إضافة القطعة +',
+        saveBtnEdit: 'حفظ التعديلات',
+        cancelEditBtn: 'إلغاء التعديل',
+        listTitle: 'معرض وإدارة قطع الغيار الحالية',
+        searchPlaceholder: 'بحث بالاسم أو المرجع...',
+        editBtn: 'تعديل',
+        deleteBtn: 'حذف',
+        confirmDelete: 'هل أنت متأكد من حذف هذه القطعة؟',
+        empty: 'لا توجد قطع مطابقة للبحث أو التصفية الحالية.',
+        toastSaved: 'تم حفظ القطعة بنجاح.',
+        toastDeleted: 'تم حذف القطعة.',
+        toastExported: 'تم تصدير النسخة الاحتياطية JSON.',
+        cats: {
+          all: 'الكل',
+          pieces: 'قطع غيار',
+          manutention: 'مناولة',
+          moteurs: 'محركات وعلب سرعة',
+          lourds: 'آليات ثقيلة'
+        }
+      },
+      fr: {
+        dir: 'ltr',
+        langToggle: 'العربية 🇹🇳',
+        hdrTitle: 'Panneau Admin — Ajout & Gestion des Pièces',
+        hdrSub: 'Réservé à l’administrateur • Korba - Nabeul',
+        exportBtn: 'Exporter JSON',
+        logoutBtn: 'Déconnexion',
+        lockTitle: 'Connexion Admin',
+        lockDesc: 'Entrez le mot de passe pour accéder au panneau de gestion.',
+        passLabel: 'Mot de passe',
+        loginBtn: 'Connexion',
+        loginError: 'Mot de passe incorrect.',
+        formTitleAdd: 'Ajouter une nouvelle pièce',
+        formTitleEdit: 'Modifier la pièce',
+        lblName: 'Nom de la pièce *',
+        lblRef: 'Référence *',
+        lblCat: 'Catégorie',
+        lblCondition: 'État de la pièce',
+        condNew: 'Neuve',
+        condRecond: 'Reconditionnée',
+        lblPrice: 'Prix (TND)',
+        lblImage: 'Image de la pièce',
+        lblDesc: 'Description',
+        saveBtnAdd: 'Ajouter la pièce +',
+        saveBtnEdit: 'Enregistrer',
+        cancelEditBtn: 'Annuler',
+        listTitle: 'Catalogue & Gestion des pièces',
+        searchPlaceholder: 'Rechercher par nom ou référence...',
+        editBtn: 'Modifier',
+        deleteBtn: 'Supprimer',
+        confirmDelete: 'Confirmer la suppression de cette pièce ?',
+        empty: 'Aucune pièce correspondante.',
+        toastSaved: 'Pièce enregistrée.',
+        toastDeleted: 'Pièce supprimée.',
+        toastExported: 'Sauvegarde JSON exportée.',
+        cats: {
+          all: 'Tous',
+          pieces: 'Pièces',
+          manutention: 'Manutention',
+          moteurs: 'Moteurs & Boîtes',
+          lourds: 'Engins Lourds'
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) || 'ar';
+    let currentFilter = 'all';
+    let uploadedDataUrl = '';
+
+    function loadParts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PARTS));
+          return [...DEFAULT_PARTS];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_PARTS];
+      } catch {
+        return [...DEFAULT_PARTS];
+      }
+    }
+
+    function saveParts(parts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parts));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function applyLang() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById('langToggle').textContent = t.langToggle;
+      document.getElementById('hdrTitle').textContent = t.hdrTitle;
+      document.getElementById('hdrSub').textContent = t.hdrSub;
+      document.getElementById('exportBtn').textContent = t.exportBtn;
+      document.getElementById('logoutBtn').textContent = t.logoutBtn;
+      document.getElementById('lockTitle').textContent = t.lockTitle;
+      document.getElementById('lockDesc').textContent = t.lockDesc;
+      document.getElementById('passLabel').textContent = t.passLabel;
+      document.getElementById('loginBtn').textContent = t.loginBtn;
+      document.getElementById('loginError').textContent = t.loginError;
+
+      const isEditing = Boolean(document.getElementById('editId').value);
+      document.getElementById('formTitle').textContent = isEditing ? t.formTitleEdit : t.formTitleAdd;
+      document.getElementById('saveBtn').textContent = isEditing ? t.saveBtnEdit : t.saveBtnAdd;
+
+      document.getElementById('lblName').textContent = t.lblName;
+      document.getElementById('lblRef').textContent = t.lblRef;
+      document.getElementById('lblCat').textContent = t.lblCat;
+      document.getElementById('lblCondition').textContent = t.lblCondition;
+      document.getElementById('condNew').textContent = t.condNew;
+      document.getElementById('condRecond').textContent = t.condRecond;
+      document.getElementById('lblPrice').textContent = t.lblPrice;
+      document.getElementById('lblImage').textContent = t.lblImage;
+      document.getElementById('lblDesc').textContent = t.lblDesc;
+      document.getElementById('cancelEditBtn').textContent = t.cancelEditBtn;
+      document.getElementById('listTitle').textContent = t.listTitle;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+
+      document.querySelectorAll('#filterPills .pill').forEach(btn => {
+        const key = btn.dataset.filter;
+        btn.textContent = t.cats[key] || key;
+      });
+
+      renderParts();
+    }
+
+    function setAuthState(authed) {
+      sessionStorage.setItem(SESSION_KEY, authed ? '1' : '0');
+      document.getElementById('lockScreen').style.display = authed ? 'none' : 'flex';
+      document.getElementById('appContent').style.display = authed ? 'block' : 'none';
+      document.getElementById('exportBtn').style.display = authed ? 'inline-flex' : 'none';
+      document.getElementById('logoutBtn').style.display = authed ? 'inline-flex' : 'none';
+      if (authed) renderParts();
+    }
+
+    function renderParts() {
+      const t = I18N[currentLang];
+      const parts = loadParts();
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = parts.filter(p => {
+        const matchesCat = currentFilter === 'all' || p.category === currentFilter;
+        const matchesQuery =
+          !query ||
+          (p.name || '').toLowerCase().includes(query) ||
+          (p.ref || '').toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      document.getElementById('countBadge').textContent = `${filtered.length} / ${parts.length}`;
+      const list = document.getElementById('partsList');
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">${t.empty}</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => {
+        const condClass = p.condition === 'reconditionnee' ? 'badge-recond' : 'badge-new';
+        const condLabel = p.condition === 'reconditionnee' ? t.condRecond : t.condNew;
+        const catLabel = t.cats[p.category] || p.category;
+        const imgSrc = p.image || 'data:image/svg+xml;utf8,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72"><rect width="72" height="72" fill="#e2e8f0"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#1f2a38" font-size="18" font-weight="bold">Meca</text></svg>'
+        );
+
+        return `
+          <div class="part-item">
+            <div class="part-left">
+              <img class="part-thumb" src="${imgSrc}" alt="" />
+              <div class="part-meta">
+                <h3>${escapeHtml(p.name)}</h3>
+                <div class="part-ref">${escapeHtml(p.ref)}</div>
+                <div class="badges">
+                  <span class="badge badge-cat">${escapeHtml(catLabel)}</span>
+                  <span class="badge ${condClass}">${escapeHtml(condLabel)}</span>
+                  ${p.price ? `<span class="badge badge-price">${escapeHtml(p.price)}</span>` : ''}
+                </div>
+                ${p.desc ? `<div class="part-desc">${escapeHtml(p.desc)}</div>` : ''}
+              </div>
+            </div>
+            <div class="part-actions">
+              <button type="button" class="btn btn-edit-soft" onclick="startEdit('${p.id}')">${t.editBtn}</button>
+              <button type="button" class="btn btn-danger-soft" onclick="deletePart('${p.id}')">${t.deleteBtn}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function resetForm() {
+      document.getElementById('partForm').reset();
+      document.getElementById('editId').value = '';
+      uploadedDataUrl = '';
+      const prev = document.getElementById('imgPreview');
+      prev.src = '';
+      prev.style.display = 'none';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      applyLang();
+    }
+
+    window.startEdit = function(id) {
+      const part = loadParts().find(p => p.id === id);
+      if (!part) return;
+      document.getElementById('editId').value = part.id;
+      document.getElementById('partName').value = part.name || '';
+      document.getElementById('partRef').value = part.ref || '';
+      document.getElementById('partCat').value = part.category || 'pieces';
+      document.querySelectorAll('input[name="condition"]').forEach(r => {
+        r.checked = r.value === (part.condition || 'neuve');
+      });
+      document.getElementById('partPrice').value = part.price || '';
+      document.getElementById('partDesc').value = part.desc || '';
+      document.getElementById('partImageUrl').value = part.image && !part.image.startsWith('data:') ? part.image : '';
+      uploadedDataUrl = part.image && part.image.startsWith('data:') ? part.image : '';
+
+      const prev = document.getElementById('imgPreview');
+      if (part.image) {
+        prev.src = part.image;
+        prev.style.display = 'block';
+      } else {
+        prev.style.display = 'none';
+      }
+
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      applyLang();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deletePart = function(id) {
+      if (!confirm(I18N[currentLang].confirmDelete)) return;
+      const updated = loadParts().filter(p => p.id !== id);
+      saveParts(updated);
+      renderParts();
+      showToast(I18N[currentLang].toastDeleted);
+    };
+
+    document.getElementById('togglePass').addEventListener('click', () => {
+      const input = document.getElementById('passInput');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('passInput').value.trim();
+      const err = document.getElementById('loginError');
+      if (val === ADMIN_PASSWORD) {
+        err.style.display = 'none';
+        setAuthState(true);
+      } else {
+        err.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      document.getElementById('passInput').value = '';
+      setAuthState(false);
+    });
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+      localStorage.setItem(LANG_KEY, currentLang);
+      applyLang();
+    });
+
+    document.getElementById('partImageFile').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedDataUrl = String(reader.result || '');
+        const prev = document.getElementById('imgPreview');
+        prev.src = uploadedDataUrl;
+        prev.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('partForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const parts = loadParts();
+      const editId = document.getElementById('editId').value;
+      const urlVal = document.getElementById('partImageUrl').value.trim();
+      const conditionVal = document.querySelector('input[name="condition"]:checked')?.value || 'neuve';
+
+      const record = {
+        id: editId || ('part-' + Date.now()),
+        name: document.getElementById('partName').value.trim(),
+        ref: document.getElementById('partRef').value.trim(),
+        category: document.getElementById('partCat').value,
+        condition: conditionVal,
+        price: document.getElementById('partPrice').value.trim(),
+        desc: document.getElementById('partDesc').value.trim(),
+        image: uploadedDataUrl || urlVal || ''
+      };
+
+      const nextParts = editId
+        ? parts.map(p => (p.id === editId ? record : p))
+        : [record, ...parts];
+
+      saveParts(nextParts);
+      resetForm();
+      showToast(I18N[currentLang].toastSaved);
+    });
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+    document.getElementById('searchInput').addEventListener('input', renderParts);
+
+    document.querySelectorAll('#filterPills .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterPills .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderParts();
+      });
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(loadParts(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'meca-c-parts-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(I18N[currentLang].toastExported);
+    });
+
+    applyLang();
+    setAuthState(sessionStorage.getItem(SESSION_KEY) === '1');
+  </script>
+</body>
+</html>
