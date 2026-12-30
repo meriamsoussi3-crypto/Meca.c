@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meca.C — الكتالوج</title>
+  <style>
+    :root { --bg:#0f172a; --teal:#0f766e; --card:#ffffff; --muted:#475569; --line:#e2e8f0; }
+    body { margin:0; font-family:system-ui,sans-serif; background:#f8fafc; color:#0f172a; }
+    header { background:var(--bg); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .brand strong { font-size:19px; display:block; }
+    .brand span { font-size:12px; color:#cbd5e1; }
+    .nav { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .btn { text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; border:1px solid rgba(255,255,255,.3); color:#fff; background:none; cursor:pointer; }
+    .btn-teal { background:var(--teal); border-color:var(--teal); }
+    .wrap { max-width:980px; margin:24px auto; padding:0 16px; }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+    input, select { padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:14px; background:#fff; }
+    input { flex:1; min-width:220px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.04); }
+    .card img { width:100%; height:220px; object-fit:contain; background:#f9fafb; display:block; }
+    .card-body { padding:14px; }
+    .meta { font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .title { font-size:17px; font-weight:700; margin:0 0 6px; }
+    .price { font-size:15px; font-weight:700; color:var(--teal); margin-top:8px; }
+    .empty { text-align:center; padding:40px 16px; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong id="hTitle">Meca.C — قرية/قربة</strong>
+      <span id="hSub">قطع غيار وصيانة الآلات الثقيلة</span>
+    </div>
+    <div class="nav">
+      <a class="btn" href="index.html" id="homeLink">الرئيسية</a>
+      <a class="btn" href="meca-admin.html">Admin</a>
+      <button class="btn btn-teal" id="langBtn" type="button">Français</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="بحث بالاسم أو المرجع..." />
+      <select id="condFilter">
+        <option value="">الكل</option>
+        <option value="Neuve">Neuve</option>
+        <option value="Occasion">Occasion</option>
+        <option value="Reconditionnée">Reconditionnée</option>
+      </select>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" style="display:none;">لا توجد قطع متوفرة حالياً.</div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://lgkmggkkjoxevnxuzbmp.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_6YxelB5iGYFAcZFqioDAwQ_ozyMMJDX";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let allParts = [];
+    let isFr = false;
+
+    const grid = document.getElementById("grid");
+    const empty = document.getElementById("empty");
+    const searchInput = document.getElementById("searchInput");
+    const condFilter = document.getElementById("condFilter");
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cond = condFilter.value;
+      const filtered = allParts.filter(p => {
+        const matchCond = !cond || p.condition === cond;
+        const matchQ = !q ||
+          (p.name && p.name.toLowerCase().includes(q)) ||
+          (p.ref && p.ref.toLowerCase().includes(q)) ||
+          (p.brand && p.brand.toLowerCase().includes(q));
+        return matchCond && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        empty.textContent = isFr ? "Aucune pièce disponible actuellement." : "لا توجد قطع متوفرة حالياً.";
+        return;
+      }
+
+      empty.style.display = "none";
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}" />` : ""}
+          <div class="card-body">
+            <div class="meta">${isFr ? "Réf" : "المرجع"}: ${p.ref || "-"}${p.brand ? ` • ${p.brand}` : ""}</div>
+            <h2 class="title">${p.name}</h2>
+            <div class="meta">${p.category || ""}${p.category && p.condition ? " • " : ""}${p.condition ? (isFr ? "État" : "الحالة") + ": " + p.condition : ""}</div>
+            ${p.price != null ? `<div class="price">${Number(p.price).toLocaleString()} ${isFr ? "DT" : "د.ت"}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadParts() {
+      const { data, error } = await sb
+        .from("parts")
+        .select("*")
+        .eq("in_stock", true)
+        .order("created_at", { ascending: false });
+      if (error) {
+        empty.style.display = "block";
+        empty.textContent = error.message;
+        return;
+      }
+      allParts = data || [];
+      render();
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      isFr = !isFr;
+      document.documentElement.lang = isFr ? "fr" : "ar";
+      document.documentElement.dir = isFr ? "ltr" : "rtl";
+      document.getElementById("langBtn").textContent = isFr ? "العربية" : "Français";
+      document.getElementById("homeLink").textContent = isFr ? "Accueil" : "الرئيسية";
+      document.getElementById("hTitle").textContent = isFr ? "Meca.C — Korba" : "Meca.C — قربة";
+      document.getElementById("hSub").textContent = isFr ? "Pièces détachées & maintenance engins lourds" : "قطع غيار وصيانة الآلات الثقيلة";
+      searchInput.placeholder = isFr ? "Recherche par nom ou référence..." : "بحث بالاسم أو المرجع...";
+      condFilter.options[0].textContent = isFr ? "Tous" : "الكل";
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    condFilter.addEventListener("change", render);
+
+    loadParts();
+  </script>
+</body>
+</html>
