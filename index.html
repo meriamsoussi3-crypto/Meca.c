@@ -5,91 +5,385 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meca.C — قربة | صيانة الآلات الثقيلة وقطع الغيار</title>
   <style>
-    :root { --bg:#0f172a; --teal:#0f766e; --card:#ffffff; --muted:#475569; --line:#e2e8f0; }
-    body { margin:0; font-family:system-ui,sans-serif; background:#f8fafc; color:#0f172a; line-height:1.7; }
-    header { background:var(--bg); color:#fff; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-    .brand strong { font-size:20px; display:block; }
-    .brand span { font-size:13px; color:#cbd5e1; }
-    .nav { display:flex; gap:10px; align-items:center; }
-    .btn { display:inline-block; text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size:14px; }
-    .btn-primary { background:var(--teal); color:#fff; }
-    .btn-ghost { color:#fff; border:1px solid rgba(255,255,255,.35); }
-    .wrap { max-width:920px; margin:28px auto; padding:0 16px; }
-    .hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; margin-bottom:20px; }
-    .hero h1 { margin:0 0 10px; font-size:26px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:20px; }
-    .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
-    .box h2 { margin:0 0 10px; font-size:18px; color:var(--teal); }
-    ul { margin:0; padding-right:18px; }
-    .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
-    .muted { color:var(--muted); font-size:14px; }
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 14px 20px;
+      border-bottom: 3px solid var(--amber);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand strong { font-size: 20px; display: block; letter-spacing: 0.3px; }
+    .brand span { font-size: 12.5px; color: #cbd5e1; }
+
+    .nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .nav-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.05);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .nav-link.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .nav-link.admin-mini {
+      font-size: 11.5px;
+      padding: 5px 9px;
+      opacity: 0.85;
+      border-style: dashed;
+    }
+
+    .wrap { max-width: 1020px; margin: 26px auto; padding: 0 16px; }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--line);
+      border-right: 5px solid var(--teal);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--amber-soft);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 27px; color: var(--navy); }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15.5px; max-width: 780px; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--teal);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+    .cta-btn:hover { background: var(--teal-dark); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+    ul { margin: 0; padding-right: 18px; color: var(--text); font-size: 14.5px; }
+    html[dir="ltr"] ul { padding-right: 0; padding-left: 18px; }
+    li { margin-bottom: 6px; }
+
+    .contact-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+    .contact-box h3 { margin: 0 0 6px; color: #fcd34d; font-size: 16px; }
+    .contact-box p { margin: 0; color: #e2e8f0; font-size: 14px; }
+    .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-start; }
+    .btn-light {
+      text-decoration: none;
+      background: #fff;
+      color: var(--navy);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .btn-amber {
+      text-decoration: none;
+      background: var(--amber);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 18px 16px 28px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <strong>Meca.C — قربة</strong>
-      <span>قطع غيار وصيانة الآلات الثقيلة</span>
-    </div>
-    <div class="nav">
-      <a class="btn btn-primary" href="catalogue.html">زيارة الكتالوج</a>
-      <a class="btn btn-ghost" href="meca-admin.html">Admin</a>
-      <button id="langBtn" class="btn btn-ghost" type="button" style="background:none;cursor:pointer;">Français</button>
+    <div class="header-inner">
+      <div class="brand">
+        <strong id="brandTitle">Meca.C — قربة</strong>
+        <span id="brandSub">صيانة الآلات الثقيلة وقطع الغيار</span>
+      </div>
+      <div class="nav">
+        <a class="nav-link primary" href="catalogue.html" id="navCatalog">الكتالوج</a>
+        <a class="nav-link admin-mini" href="meca-admin.html" title="إدارة المخزون">Admin</a>
+        <button class="nav-link" id="langBtn" type="button">Français</button>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <h1 id="tTitle">خبرة ميدانية في صيانة الآلات الثقيلة وتوفير قطع الغيار</h1>
-      <p id="tLead" class="muted">
-        مؤسسة متخصصة في خدمة وصيانة الرافعات الشوكية وآليات المناولة والوزن الثقيل، مع تشخيص دقيق وإصلاح ومراجعة وبرمجة.
+      <div class="badge" id="heroBadge">قربة — ولاية نابل • خبرة ميدانية</div>
+      <h1 id="heroTitle">حلول متكاملة لصيانة الآلات الثقيلة وتوفير قطع الغيار</h1>
+      <p id="heroDesc">
+        في <strong>Meca.C</strong> نرافق أصحاب المشاريع والمقاولات والورشات في متابعة وصيانة آليات المناولة والوزن الثقيل، مع توفير قطع غيار جديدة ومستعملة ومجددة، ودعم فني يعتمد على التشخيص الدقيق قبل أي تدخل.
       </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="catalogue.html" id="tCatalogBtn">زيارة الكتالوج الآن</a>
-        <a class="btn btn-ghost" href="meca-admin.html" style="color:#0f172a;border-color:#cbd5e1;" id="tAdminBtn">دخول الإدارة</a>
-      </div>
+      <a class="cta-btn" href="catalogue.html" id="heroCta">زيارة الكتالوج الآن ←</a>
     </section>
 
-    <div class="grid">
-      <section class="box">
-        <h2 id="tSpecTitle">التخصصات</h2>
-        <ul id="tSpecList">
-          <li>الرافعات الشوكية والآليات المتنقلة</li>
-          <li>المحركات الحرارية: DD, Cummins, Perkins, MTU</li>
-          <li>علب السرعة الأوتوماتيكية: Allison</li>
+    <div class="grid-3">
+      <article class="card">
+        <h2 id="s1Title">المناولة والآليات الثقيلة</h2>
+        <p id="s1Desc">خدمة وصيانة الرافعات الشوكية وآليات الرفع والنقل اليومية في المواقع الصناعية والمستودعات.</p>
+        <ul id="s1List">
+          <li>الرافعات الشوكية (Chariots élévateurs)</li>
+          <li>الرافعات الطبقية (Gerbeurs)</li>
+          <li>عربات النقل اليدوية والكهربائية (Transpalettes)</li>
+          <li>آليات الوزن الثقيل والأشغال (Off / High-way)</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 id="s2Title">المحركات الحرارية</h2>
+        <p id="s2Desc">تكوين وخبرة عملية على أبرز المحركات المعتمدة في المعدات الصناعية والبحرية والثقيلة.</p>
+        <ul id="s2List">
+          <li>Detroit Diesel (DD)</li>
+          <li>Cummins</li>
+          <li>Perkins</li>
+          <li>MTU (جميع الماركات)</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 id="s3Title">نقل الحركة والبرمجة</h2>
+        <p id="s3Desc">متابعة فنية متكاملة تحافظ على كفاءة التشغيل وتقلّل فترات توقف الآلة عن العمل.</p>
+        <ul id="s3List">
+          <li>علب السرعة الأوتوماتيكية Allison</li>
+          <li>التشخيص الإلكتروني وتحديد الأعطال</li>
+          <li>الإصلاح والمراجعة الدورية (Révision)</li>
+          <li>البرمجة والضبط الفني</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2 id="whyTitle">لماذا يختارنا الحرفاء؟</h2>
+        <ul id="whyList">
+          <li><strong>وضوح في الكتالوج:</strong> عرض القطع حسب المرجع، الماركة، الفئة، الحالة (جديدة / مستعملة / مجددة)، والسعر.</li>
+          <li><strong>توفير للوقت:</strong> إمكانية البحث السريع بالاسم أو المرجع قبل التواصل أو التنقل.</li>
+          <li><strong>مقاربة عملية:</strong> التركيز على إصلاح السبب الحقيقي للعطل لإطالة عمر المعدات.</li>
         </ul>
       </section>
 
-      <section class="box">
-        <h2 id="tContactTitle">العنوان والتواصل</h2>
-        <p id="tAddr" class="muted">شارع الهادي شاكر — قربة، نابل</p>
-        <p class="muted">الهاتف: 00216-92932639<br />البريد: mecaniq.c@gmail.com</p>
+      <section class="card">
+        <h2 id="howTitle">كيف تطلب قطعة أو تدخلاً فنياً؟</h2>
+        <ul id="howList">
+          <li>افتح <strong>الكتالوج</strong> وتحقّق من توفر القطعة ومرجعها الفني.</li>
+          <li>تواصل معنا مباشرة عبر الهاتف أو البريد الإلكتروني مع ذكر رقم المرجع أو نوع الآلة.</li>
+          <li>نؤكد لك التوفر، خيارات التسليم أو المعاينة، وموعد التدخل الفني.</li>
+        </ul>
       </section>
     </div>
+
+    <section class="contact-box">
+      <div>
+        <h3 id="cTitle">العنوان والتواصل المباشر</h3>
+        <p id="cAddr">شارع الهادي شاكر — قربة، نابل</p>
+        <p>الهاتف: 00216-92932639 • البريد: mecaniq.c@gmail.com</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn-amber" href="catalogue.html" id="cCatalog">تصفح الكتالوج</a>
+        <a class="btn-light" href="tel:0021692932639" id="cCall">اتصال مباشر</a>
+      </div>
+    </section>
   </main>
+
+  <footer id="footerTxt">
+    Meca.C — قربة، نابل • قطع غيار وصيانة الآلات الثقيلة
+  </footer>
 
   <script>
     const langBtn = document.getElementById("langBtn");
     let isFr = false;
+
+    const dict = {
+      ar: {
+        lang: "ar", dir: "rtl", btn: "Français",
+        brandTitle: "Meca.C — قربة",
+        brandSub: "صيانة الآلات الثقيلة وقطع الغيار",
+        navCatalog: "الكتالوج",
+        heroBadge: "قربة — ولاية نابل • خبرة ميدانية",
+        heroTitle: "حلول متكاملة لصيانة الآلات الثقيلة وتوفير قطع الغيار",
+        heroDesc: "في <strong>Meca.C</strong> نرافق أصحاب المشاريع والمقاولات والورشات في متابعة وصيانة آليات المناولة والوزن الثقيل، مع توفير قطع غيار جديدة ومستعملة ومجددة، ودعم فني يعتمد على التشخيص الدقيق قبل أي تدخل.",
+        heroCta: "زيارة الكتالوج الآن ←",
+        s1Title: "المناولة والآليات الثقيلة",
+        s1Desc: "خدمة وصيانة الرافعات الشوكية وآليات الرفع والنقل اليومية في المواقع الصناعية والمستودعات.",
+        s1List: "<li>الرافعات الشوكية (Chariots élévateurs)</li><li>الرافعات الطبقية (Gerbeurs)</li><li>عربات النقل اليدوية والكهربائية (Transpalettes)</li><li>آليات الوزن الثقيل والأشغال (Off / High-way)</li>",
+        s2Title: "المحركات الحرارية",
+        s2Desc: "تكوين وخبرة عملية على أبرز المحركات المعتمدة في المعدات الصناعية والبحرية والثقيلة.",
+        s2List: "<li>Detroit Diesel (DD)</li><li>Cummins</li><li>Perkins</li><li>MTU (جميع الماركات)</li>",
+        s3Title: "نقل الحركة والبرمجة",
+        s3Desc: "متابعة فنية متكاملة تحافظ على كفاءة التشغيل وتقلّل فترات توقف الآلة عن العمل.",
+        s3List: "<li>علب السرعة الأوتوماتيكية Allison</li><li>التشخيص الإلكتروني وتحديد الأعطال</li><li>الإصلاح والمراجعة الدورية (Révision)</li><li>البرمجة والضبط الفني</li>",
+        whyTitle: "لماذا يختارنا الحرفاء؟",
+        whyList: "<li><strong>وضوح في الكتالوج:</strong> عرض القطع حسب المرجع، الماركة، الفئة، الحالة (جديدة / مستعملة / مجددة)، والسعر.</li><li><strong>توفير للوقت:</strong> إمكانية البحث السريع بالاسم أو المرجع قبل التواصل أو التنقل.</li><li><strong>مقاربة عملية:</strong> التركيز على إصلاح السبب الحقيقي للعطل لإطالة عمر المعدات.</li>",
+        howTitle: "كيف تطلب قطعة أو تدخلاً فنياً؟",
+        howList: "<li>افتح <strong>الكتالوج</strong> وتحقّق من توفر القطعة ومرجعها الفني.</li><li>تواصل معنا مباشرة عبر الهاتف أو البريد الإلكتروني مع ذكر رقم المرجع أو نوع الآلة.</li><li>نؤكد لك التوفر، خيارات التسليم أو المعاينة، وموعد التدخل الفني.</li>",
+        cTitle: "العنوان والتواصل المباشر",
+        cAddr: "شارع الهادي شاكر — قربة، نابل",
+        cCatalog: "تصفح الكتالوج",
+        cCall: "اتصال مباشر",
+        footerTxt: "Meca.C — قربة، نابل • قطع غيار وصيانة الآلات الثقيلة"
+      },
+      fr: {
+        lang: "fr", dir: "ltr", btn: "العربية",
+        brandTitle: "Meca.C — Korba",
+        brandSub: "Maintenance d'engins lourds & pièces détachées",
+        navCatalog: "Catalogue",
+        heroBadge: "Korba — Nabeul • Expertise terrain",
+        heroTitle: "Solutions complètes pour la maintenance d'engins lourds et pièces",
+        heroDesc: "Chez <strong>Meca.C</strong>, nous accompagnons les entreprises, chantiers et ateliers dans l'entretien des engins de manutention et poids lourds, avec des pièces neuves, d'occasion ou reconditionnées et un diagnostic précis.",
+        heroCta: "Visiter le catalogue →",
+        s1Title: "Manutention & engins lourds",
+        s1Desc: "Service et maintenance des équipements de levage et de transport sur sites industriels.",
+        s1List: "<li>Chariots élévateurs</li><li>Gerbeurs</li><li>Transpalettes</li><li>Engins lourds (Off / High-way)</li>",
+        s2Title: "Moteurs thermiques",
+        s2Desc: "Formation et pratique sur les principales motorisations industrielles et poids lourds.",
+        s2List: "<li>Detroit Diesel (DD)</li><li>Cummins</li><li>Perkins</li><li>MTU (toutes marques)</li>",
+        s3Title: "Transmission & programmation",
+        s3Desc: "Suivi technique pour préserver la disponibilité des machines et réduire les arrêts.",
+        s3List: "<li>Boîtes automatiques Allison</li><li>Diagnostic électronique</li><li>Révision et réparation</li><li>Programmation et réglage</li>",
+        whyTitle: "Pourquoi nous choisir ?",
+        whyList: "<li><strong>Catalogue clair :</strong> référence, marque, catégorie, état (Neuve / Occasion / Reconditionnée) et prix.</li><li><strong>Gain de temps :</strong> recherche rapide par nom ou référence avant de se déplacer.</li><li><strong>Approche fiable :</strong> ciblage de la cause réelle de la panne pour prolonger la durée de vie.</li>",
+        howTitle: "Comment commander ou demander une intervention ?",
+        howList: "<li>Consultez le <strong>catalogue</strong> pour vérifier la disponibilité et la référence.</li><li>Contactez-nous par téléphone ou e-mail en précisant la référence ou l'engin.</li><li>Confirmation de la disponibilité, des modalités et du rendez-vous technique.</li>",
+        cTitle: "Adresse & contact direct",
+        cAddr: "Avenue Hedi Chaker — Korba, Nabeul",
+        cCatalog: "Voir le catalogue",
+        cCall: "Appeler",
+        footerTxt: "Meca.C — Korba, Nabeul • Pièces détachées & maintenance engins lourds"
+      }
+    };
+
     langBtn.addEventListener("click", () => {
       isFr = !isFr;
-      document.documentElement.lang = isFr ? "fr" : "ar";
-      document.documentElement.dir = isFr ? "ltr" : "rtl";
-      langBtn.textContent = isFr ? "العربية" : "Français";
-      document.getElementById("tTitle").textContent = isFr
-        ? "Expertise en maintenance d'engins lourds et pièces détachées"
-        : "خبرة ميدانية في صيانة الآلات الثقيلة وتوفير قطع الغيار";
-      document.getElementById("tLead").textContent = isFr
-        ? "Service et maintenance de chariots élévateurs, gerbeurs, transpalettes et poids lourds : diagnostic, réparation, révision et programmation."
-        : "مؤسسة متخصصة في خدمة وصيانة الرافعات الشوكية وآليات المناولة والوزن الثقيل، مع تشخيص دقيق وإصلاح ومراجعة وبرمجة.";
-      document.getElementById("tCatalogBtn").textContent = isFr ? "Visiter le catalogue" : "زيارة الكتالوج الآن";
-      document.getElementById("tAdminBtn").textContent = isFr ? "Espace Admin" : "دخول الإدارة";
-      document.getElementById("tSpecTitle").textContent = isFr ? "Spécialités" : "التخصصات";
-      document.getElementById("tSpecList").innerHTML = isFr
-        ? "<li>Chariots élévateurs & manutention</li><li>Moteurs thermiques : DD, Cummins, Perkins, MTU</li><li>Boîtes automatiques : Allison</li>"
-        : "<li>الرافعات الشوكية والآليات المتنقلة</li><li>المحركات الحرارية: DD, Cummins, Perkins, MTU</li><li>علب السرعة الأوتوماتيكية: Allison</li>";
-      document.getElementById("tContactTitle").textContent = isFr ? "Adresse & Contact" : "العنوان والتواصل";
-      document.getElementById("tAddr").textContent = isFr ? "Avenue Hedi Chaker — Korba, Nabeul" : "شارع الهادي شاكر — قربة، نابل";
+      const d = isFr ? dict.fr : dict.ar;
+      document.documentElement.lang = d.lang;
+      document.documentElement.dir = d.dir;
+      langBtn.textContent = d.btn;
+      document.getElementById("brandTitle").textContent = d.brandTitle;
+      document.getElementById("brandSub").textContent = d.brandSub;
+      document.getElementById("navCatalog").textContent = d.navCatalog;
+      document.getElementById("heroBadge").textContent = d.heroBadge;
+      document.getElementById("heroTitle").textContent = d.heroTitle;
+      document.getElementById("heroDesc").innerHTML = d.heroDesc;
+      document.getElementById("heroCta").textContent = d.heroCta;
+      document.getElementById("s1Title").textContent = d.s1Title;
+      document.getElementById("s1Desc").textContent = d.s1Desc;
+      document.getElementById("s1List").innerHTML = d.s1List;
+      document.getElementById("s2Title").textContent = d.s2Title;
+      document.getElementById("s2Desc").textContent = d.s2Desc;
+      document.getElementById("s2List").innerHTML = d.s2List;
+      document.getElementById("s3Title").textContent = d.s3Title;
+      document.getElementById("s3Desc").textContent = d.s3Desc;
+      document.getElementById("s3List").innerHTML = d.s3List;
+      document.getElementById("whyTitle").textContent = d.whyTitle;
+      document.getElementById("whyList").innerHTML = d.whyList;
+      document.getElementById("howTitle").textContent = d.howTitle;
+      document.getElementById("howList").innerHTML = d.howList;
+      document.getElementById("cTitle").textContent = d.cTitle;
+      document.getElementById("cAddr").textContent = d.cAddr;
+      document.getElementById("cCatalog").textContent = d.cCatalog;
+      document.getElementById("cCall").textContent = d.cCall;
+      document.getElementById("footerTxt").textContent = d.footerTxt;
     });
   </script>
 </body>
