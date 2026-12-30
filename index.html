@@ -3,183 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meca.C — Catalogue</title>
+  <title>Meca.C — قربة | صيانة الآلات الثقيلة وقطع الغيار</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #1f2937; }
-    header { background: #111827; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .controls { padding: 16px 20px; display: flex; gap: 10px; flex-wrap: wrap; }
-    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
-    button { cursor: pointer; background: #0f766e; color: #fff; border: none; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0 20px 30px; }
-    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 180px; object-fit: cover; background: #e5e7eb; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
-    .ref { font-size: 12px; color: #6b7280; }
-    .price { font-weight: 700; color: #0f766e; }
+    :root { --bg:#0f172a; --teal:#0f766e; --card:#ffffff; --muted:#475569; --line:#e2e8f0; }
+    body { margin:0; font-family:system-ui,sans-serif; background:#f8fafc; color:#0f172a; line-height:1.7; }
+    header { background:var(--bg); color:#fff; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .brand strong { font-size:20px; display:block; }
+    .brand span { font-size:13px; color:#cbd5e1; }
+    .nav { display:flex; gap:10px; align-items:center; }
+    .btn { display:inline-block; text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size:14px; }
+    .btn-primary { background:var(--teal); color:#fff; }
+    .btn-ghost { color:#fff; border:1px solid rgba(255,255,255,.35); }
+    .wrap { max-width:920px; margin:28px auto; padding:0 16px; }
+    .hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; margin-bottom:20px; }
+    .hero h1 { margin:0 0 10px; font-size:26px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:20px; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+    .box h2 { margin:0 0 10px; font-size:18px; color:var(--teal); }
+    ul { margin:0; padding-right:18px; }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .muted { color:var(--muted); font-size:14px; }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <strong id="brandTitle">Meca.C — قربة</strong>
-      <div id="brandSub" style="font-size:13px;opacity:.85;">قطع غيار وصيانة الآلات الثقيلة</div>
+    <div class="brand">
+      <strong>Meca.C — قربة</strong>
+      <span>قطع غيار وصيانة الآلات الثقيلة</span>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <button id="langBtn" type="button">Français</button>
-      <a href="meca-admin.html" style="color:#fff;font-size:13px;">Admin</a>
+    <div class="nav">
+      <a class="btn btn-primary" href="catalogue.html">زيارة الكتالوج</a>
+      <a class="btn btn-ghost" href="meca-admin.html">Admin</a>
+      <button id="langBtn" class="btn btn-ghost" type="button" style="background:none;cursor:pointer;">Français</button>
     </div>
   </header>
 
-  <div class="controls">
-    <input id="searchInput" type="search" placeholder="بحث بالاسم أو المرجع..." />
-    <select id="categoryFilter">
-      <option value="">الكل</option>
-    </select>
-  </div>
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="tTitle">خبرة ميدانية في صيانة الآلات الثقيلة وتوفير قطع الغيار</h1>
+      <p id="tLead" class="muted">
+        مؤسسة متخصصة في خدمة وصيانة الرافعات الشوكية وآليات المناولة والوزن الثقيل، مع تشخيص دقيق وإصلاح ومراجعة وبرمجة.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="catalogue.html" id="tCatalogBtn">زيارة الكتالوج الآن</a>
+        <a class="btn btn-ghost" href="meca-admin.html" style="color:#0f172a;border-color:#cbd5e1;" id="tAdminBtn">دخول الإدارة</a>
+      </div>
+    </section>
 
-  <main id="catalogGrid" class="grid"></main>
+    <div class="grid">
+      <section class="box">
+        <h2 id="tSpecTitle">التخصصات</h2>
+        <ul id="tSpecList">
+          <li>الرافعات الشوكية والآليات المتنقلة</li>
+          <li>المحركات الحرارية: DD, Cummins, Perkins, MTU</li>
+          <li>علب السرعة الأوتوماتيكية: Allison</li>
+        </ul>
+      </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <section class="box">
+        <h2 id="tContactTitle">العنوان والتواصل</h2>
+        <p id="tAddr" class="muted">شارع الهادي شاكر — قربة، نابل</p>
+        <p class="muted">الهاتف: 00216-92932639<br />البريد: mecaniq.c@gmail.com</p>
+      </section>
+    </div>
+  </main>
+
   <script>
-    const SUPABASE_URL = "https://lgkmggkkjoxevnxuzbmp.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_6YxelB5iGYFAcZFqioDAwQ_ozyMMJDX";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    let lang = "ar";
-    let allParts = [];
-
-    const i18n = {
-      ar: {
-        dir: "rtl",
-        title: "Meca.C — قربة",
-        sub: "قطع غيار وصيانة الآلات الثقيلة",
-        toggle: "Français",
-        search: "بحث بالاسم أو المرجع...",
-        all: "الكل",
-        empty: "لا توجد قطع متوفرة حالياً.",
-        ref: "المرجع",
-        cond: "الحالة",
-        stock: "متوفر",
-        priceUnit: "د.ت"
-      },
-      fr: {
-        dir: "ltr",
-        title: "Meca.C — Korba",
-        sub: "Pièces de rechange & maintenance engins lourds",
-        toggle: "العربية",
-        search: "Rechercher par nom ou référence...",
-        all: "Toutes les catégories",
-        empty: "Aucune pièce disponible pour le moment.",
-        ref: "Réf",
-        cond: "État",
-        stock: "En stock",
-        priceUnit: "TND"
-      }
-    };
-
-    function escapeHtml(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function applyLang() {
-      const t = i18n[lang];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = t.dir;
-      document.getElementById("brandTitle").textContent = t.title;
-      document.getElementById("brandSub").textContent = t.sub;
-      document.getElementById("langBtn").textContent = t.toggle;
-      document.getElementById("searchInput").placeholder = t.search;
-      renderCategories();
-      renderParts();
-    }
-
-    function renderCategories() {
-      const sel = document.getElementById("categoryFilter");
-      const current = sel.value;
-      const cats = [...new Set(allParts.map(p => p.category).filter(Boolean))];
-      sel.innerHTML = `<option value="">${escapeHtml(i18n[lang].all)}</option>` +
-        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      sel.value = cats.includes(current) ? current : "";
-    }
-
-    function renderParts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
-      const grid = document.getElementById("catalogGrid");
-      const t = i18n[lang];
-
-      const filtered = allParts.filter(p => {
-        const matchCat = !cat || p.category === cat;
-        const matchQ = !q ||
-          (p.name && String(p.name).toLowerCase().includes(q)) ||
-          (p.ref && String(p.ref).toLowerCase().includes(q)) ||
-          (p.brand && String(p.brand).toLowerCase().includes(q));
-        return matchCat && matchQ;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="padding:20px;">${escapeHtml(t.empty)}</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => {
-        const safeName = escapeHtml(p.name || "");
-        const safeRef = escapeHtml(p.ref || "-");
-        const safeBrand = p.brand ? ` • ${escapeHtml(p.brand)}` : "";
-        const safeCat = escapeHtml(p.category || "");
-        const safeCond = escapeHtml(p.condition || "Neuve");
-        const safeImg = p.image_url && /^https?:\/\//i.test(p.image_url)
-          ? `<img src="${escapeHtml(p.image_url)}" alt="${safeName}" loading="lazy" />`
-          : `<img alt="" />`;
-        const priceText = (p.price !== null && p.price !== undefined && p.price !== "")
-          ? `${escapeHtml(p.price)} ${escapeHtml(t.priceUnit)}`
-          : escapeHtml(t.stock);
-
-        return `
-          <article class="card">
-            ${safeImg}
-            <div class="card-body">
-              <div class="ref">${escapeHtml(t.ref)}: ${safeRef}${safeBrand}</div>
-              <strong>${safeName}</strong>
-              <div style="font-size:13px;color:#4b5563;">${safeCat} • ${escapeHtml(t.cond)}: ${safeCond}</div>
-              <div class="price">${priceText}</div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    async function loadParts() {
-      const grid = document.getElementById("catalogGrid");
-      const { data, error } = await sb
-        .from("parts")
-        .select("*")
-        .eq("in_stock", true)
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        grid.innerHTML = `<p style="padding:20px;color:#b91c1c;">${escapeHtml(error.message)}</p>`;
-        return;
-      }
-      allParts = data || [];
-      renderCategories();
-      renderParts();
-    }
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "ar" ? "fr" : "ar";
-      applyLang();
+    const langBtn = document.getElementById("langBtn");
+    let isFr = false;
+    langBtn.addEventListener("click", () => {
+      isFr = !isFr;
+      document.documentElement.lang = isFr ? "fr" : "ar";
+      document.documentElement.dir = isFr ? "ltr" : "rtl";
+      langBtn.textContent = isFr ? "العربية" : "Français";
+      document.getElementById("tTitle").textContent = isFr
+        ? "Expertise en maintenance d'engins lourds et pièces détachées"
+        : "خبرة ميدانية في صيانة الآلات الثقيلة وتوفير قطع الغيار";
+      document.getElementById("tLead").textContent = isFr
+        ? "Service et maintenance de chariots élévateurs, gerbeurs, transpalettes et poids lourds : diagnostic, réparation, révision et programmation."
+        : "مؤسسة متخصصة في خدمة وصيانة الرافعات الشوكية وآليات المناولة والوزن الثقيل، مع تشخيص دقيق وإصلاح ومراجعة وبرمجة.";
+      document.getElementById("tCatalogBtn").textContent = isFr ? "Visiter le catalogue" : "زيارة الكتالوج الآن";
+      document.getElementById("tAdminBtn").textContent = isFr ? "Espace Admin" : "دخول الإدارة";
+      document.getElementById("tSpecTitle").textContent = isFr ? "Spécialités" : "التخصصات";
+      document.getElementById("tSpecList").innerHTML = isFr
+        ? "<li>Chariots élévateurs & manutention</li><li>Moteurs thermiques : DD, Cummins, Perkins, MTU</li><li>Boîtes automatiques : Allison</li>"
+        : "<li>الرافعات الشوكية والآليات المتنقلة</li><li>المحركات الحرارية: DD, Cummins, Perkins, MTU</li><li>علب السرعة الأوتوماتيكية: Allison</li>";
+      document.getElementById("tContactTitle").textContent = isFr ? "Adresse & Contact" : "العنوان والتواصل";
+      document.getElementById("tAddr").textContent = isFr ? "Avenue Hedi Chaker — Korba, Nabeul" : "شارع الهادي شاكر — قربة، نابل";
     });
-    document.getElementById("searchInput").addEventListener("input", renderParts);
-    document.getElementById("categoryFilter").addEventListener("change", renderParts);
-
-    applyLang();
-    loadParts();
   </script>
 </body>
 </html>
